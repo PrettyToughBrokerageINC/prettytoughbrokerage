@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Pretty Tough Brokerage | Find Your Next Shift</title>
+<style>
+:root{--pink:#ff3f91;--pink2:#ff78b5;--ink:#111;--muted:#68636a;--paper:#fff;--line:#eee7ed;--soft:#fff1f7}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#faf8fa}button,input,select{font:inherit}button{cursor:pointer}
+header{background:#111;color:white;padding:16px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.4px}.mark{width:42px;height:42px;border:2px solid var(--pink);border-radius:12px;display:grid;place-items:center;color:var(--pink);font-weight:1000;font-size:18px}.brand small{display:block;font-size:10px;color:#bbb;letter-spacing:2px;margin-top:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#ddd;padding:10px 12px;border-radius:9px}nav button.active,nav button:hover{background:#2b2027;color:white}
+.wrap{max-width:1120px;margin:auto;padding:26px 20px 70px}.hero{background:linear-gradient(120deg,#151115,#292029);color:white;border-radius:22px;padding:42px 38px;position:relative;overflow:hidden}.hero:after{content:"PT";position:absolute;right:30px;bottom:-62px;font-size:220px;font-weight:1000;color:#ffffff08;pointer-events:none}.eyebrow{color:#ff8abb;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.04;margin:13px 0;max-width:620px}.hero p{color:#d5cdd3;max-width:580px;line-height:1.6}.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:800;background:var(--pink);color:white}.btn:hover{background:#e92c7e}.btn.dark{background:#171217}.btn.outline{background:white;border:1px solid var(--line);color:#171217}.btn.small{padding:9px 12px;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 15px}.section-head h2{margin:0;font-size:25px}.muted{color:var(--muted);font-size:14px}.filters,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-top:20px}.field label{display:block;font-size:11px;font-weight:800;color:#6f6570;margin:0 0 6px;text-transform:uppercase;letter-spacing:.7px}.field input,.field select{width:100%;border:1px solid #e6dfe5;border-radius:9px;padding:12px;background:white;min-width:0}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.job{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;flex-direction:column;gap:12px}.jobtop{display:flex;justify-content:space-between;gap:12px}.job h3{margin:0 0 5px;font-size:19px}.tag{display:inline-block;background:var(--soft);color:#b51e60;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800}.pay{font-weight:900;color:#b51e60;font-size:21px;white-space:nowrap}.details{display:flex;gap:12px;flex-wrap:wrap;color:#655c64;font-size:13px}.jobfoot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}.empty{padding:28px;text-align:center;color:var(--muted);background:white;border:1px dashed #dfd4dd;border-radius:14px;grid-column:1/-1}
+.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}.stat{padding:17px;background:white;border:1px solid var(--line);border-radius:14px}.stat strong{display:block;font-size:27px}.stat span{color:var(--muted);font-size:13px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.formgrid .wide{grid-column:1/-1}.notice{padding:13px 15px;background:#fff5e9;border:1px solid #f5dfc4;border-radius:11px;color:#68451c;font-size:13px;line-height:1.5;margin:14px 0}.booking{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}.booking:last-child{border:0}.status{font-size:11px;font-weight:800;color:#9c285c;background:var(--soft);padding:5px 8px;border-radius:30px}
+footer{background:#111;color:#aaa;text-align:center;padding:28px 20px;font-size:12px;line-height:1.7}footer b{color:#ff78b5}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#181218;color:white;padding:12px 18px;border-radius:10px;display:none;z-index:10;box-shadow:0 8px 30px #0003}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}nav{width:100%;overflow:auto}nav button{white-space:nowrap}.hero{padding:30px 22px}.filters{grid-template-columns:1fr 1fr}.filters .field:first-child{grid-column:1/-1}.jobs{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">PT</div><div>PRETTY TOUGH<small>BROKERAGE</small></div></div>
+ <nav>
+  <button class="active" data-page="home">Find Jobs</button><button data-page="bookings">My Bookings</button><button data-page="profile">My Profile</button><button data-page="account">Sign In / Join</button>
+ </nav>
+</header>
+<main class="wrap">
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">Your skills. Your schedule. Your next shift.</div><h1>Find work that works for you.</h1><p>Explore construction shifts, compare pay and job details, and keep your upcoming bookings in one place. Built for the people who get the job done.</p><button class="btn" onclick="document.getElementById('joblist').scrollIntoView({behavior:'smooth'})">Browse available jobs</button></div>
+ <div class="filters">
+  <div class="field"><label>Search jobs or trade</label><input id="search" placeholder="e.g. general labor, carpentry"></div>
+  <div class="field"><label>City or state</label><input id="place" placeholder="e.g. Pensacola, FL"></div>
+  <div class="field"><label>Trade</label><select id="trade"><option value="">All trades</option><option>General Labor</option><option>Carpentry</option><option>Roofing</option><option>Electrical</option><option>Plumbing</option><option>Welding</option><option>Concrete</option><option>Painting</option><option>HVAC</option><option>Heavy Equipment</option></select></div>
+  <button class="btn" onclick="renderJobs()">Search</button>
+ </div>
+ <div class="section-head" id="joblist"><div><h2>Available shifts</h2><div class="muted">Sample listings show how jobs will appear.</div></div><span class="tag">Worker platform</span></div>
+ <div class="jobs" id="jobs"></div>
+</section>
+<section id="bookings" class="page">
+ <div class="section-head"><div><h2>My bookings</h2><p class="muted">Your upcoming and past shift reservations.</p></div></div>
+ <div class="panel" id="bookinglist"><p class="muted">Sign in and book a shift to see it here.</p></div>
+</section>
+<section id="profile" class="page">
+ <div class="section-head"><div><h2>Worker profile</h2><p class="muted">Keep your skills and contact details current.</p></div></div>
+ <div class="panel"><form id="profileForm" class="formgrid">
+  <div class="field"><label>Full name</label><input id="pname" required placeholder="Your full name"></div>
+  <div class="field"><label>Phone</label><input id="pphone" required placeholder="Your phone number"></div>
+  <div class="field"><label>Email</label><input id="pemail" type="email" required placeholder="you@example.com"></div>
+  <div class="field"><label>Home city / state</label><input id="pcity" placeholder="City, State"></div>
+  <div class="field wide"><label>Trades and skills</label><select id="pskills" multiple size="5"><option>General Labor</option><option>Carpentry</option><option>Roofing</option><option>Electrical</option><option>Plumbing</option><option>Welding</option><option>Concrete</option><option>Painting</option><option>HVAC</option><option>Heavy Equipment</option></select><small class="muted">On a phone, tap a skill to select it; use your device's multi-select gesture for more than one.</small></div>
+  <div class="field wide"><button class="btn" type="submit">Save profile</button></div>
+ </form></div>
+</section>
+<section id="account" class="page">
+ <div class="section-head"><div><h2>Worker access</h2><p class="muted">Create a local demo profile or return to your demo session.</p></div></div>
+ <div class="panel" style="max-width:620px"><div class="notice"><b>Demo version:</b> This standalone preview stores information only in this browser. It does not create a secure online account or transmit registrations.</div>
+ <form id="joinForm" class="formgrid">
+  <div class="field wide"><label>Your name</label><input id="jname" required placeholder="Full name"></div>
+  <div class="field"><label>Email</label><input id="jemail" type="email" required placeholder="you@example.com"></div>
+  <div class="field"><label>Phone</label><input id="jphone" required placeholder="Phone number"></div>
+  <div class="field wide"><button class="btn" type="submit">Create demo worker profile</button></div>
+ </form><p class="muted" id="welcome"></p></div>
+</section>
+</main>
+<footer><b>PRETTY TOUGH BROKERAGE</b><br>Construction work opportunities, made easier.<br>Worker-focused platform • © 2026 Pretty Tough Brokerage<br><span>Independent preview website. Job listings shown are examples, not live job offers.</span></footer>
+<div class="toast" id="toast"></div>
+<script>
+const jobsData=[
+{id:1,title:"General Labor – Site Cleanup",trade:"General Labor",city:"Pensacola, FL",date:"Dec 15, 2026",hours:"7:00 AM – 3:30 PM",pay:180,unit:"day",slots:4,desc:"Assist with site cleanup, material moving, and keeping the work area organized.",req:"Work boots; reliable transportation"},
+{id:2,title:"Carpentry Helper",trade:"Carpentry",city:"Gulf Breeze, FL",date:"Dec 16, 2026",hours:"8:00 AM – 4:00 PM",pay:22,unit:"hour",slots:2,desc:"Help carpenters with measuring, carrying materials, and basic site tasks.",req:"Basic hand-tool familiarity"},
+{id:3,title:"Concrete Crew Laborer",trade:"Concrete",city:"Navarre, FL",date:"Dec 17, 2026",hours:"6:30 AM – 2:30 PM",pay:200,unit:"day",slots:3,desc:"Support concrete crew with preparation, cleanup, and material handling.",req:"Work boots; outdoor work"},
+{id:4,title:"Painting Assistant",trade:"Painting",city:"Milton, FL",date:"Dec 18, 2026",hours:"8:00 AM – 4:30 PM",pay:19,unit:"hour",slots:2,desc:"Assist with surface preparation, masking, and jobsite cleanup.",req:"Prior experience helpful"},
+{id:5,title:"Roofing Crew Helper",trade:"Roofing",city:"Pensacola, FL",date:"Dec 19, 2026",hours:"7:00 AM – 3:00 PM",pay:190,unit:"day",slots:3,desc:"Help crew stage materials and maintain a clean, safe work area.",req:"Work boots; ability to work outdoors"},
+{id:6,title:"HVAC Installation Helper",trade:"HVAC",city:"Fort Walton Beach, FL",date:"Dec 20, 2026",hours:"8:00 AM – 4:00 PM",pay:21,unit:"hour",slots:1,desc:"Support installation team with tools, materials, and cleanup.",req:"Reliable transportation"}
+];
+const $=id=>document.getElementById(id);
+let profile=JSON.parse(localStorage.getItem("ptb_profile")||"null");
+let bookings=JSON.parse(localStorage.getItem("ptb_bookings")||"[]");
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="bookings")renderBookings();if(id==="profile")fillProfile();if(id==="account")$("welcome").textContent=profile?"Signed in for this browser as "+profile.name+".":"No demo worker profile on this browser yet."}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function renderJobs(){let q=$("search").value.toLowerCase(),p=$("place").value.toLowerCase(),t=$("trade").value;let list=jobsData.filter(j=>(!q||(j.title+" "+j.trade+" "+j.desc).toLowerCase().includes(q))&&(!p||j.city.toLowerCase().includes(p))&&(!t||j.trade===t));$("jobs").innerHTML=list.length?list.map(j=>`<article class="job"><div class="jobtop"><div><span class="tag">${j.trade}</span><h3>${j.title}</h3></div><div class="pay">$${j.pay}<small style="font-size:11px;color:#776d75">/${j.unit}</small></div></div><div class="details"><span>📍 ${j.city}</span><span>📅 ${j.date}</span><span>🕒 ${j.hours}</span><span>👥 ${j.slots} spots</span></div><p class="muted">${j.desc}</p><p class="muted"><b>Requirements:</b> ${j.req}</p><div class="jobfoot"><span class="muted">Example listing</span><button class="btn small" onclick="book(${j.id})">Book this shift</button></div></article>`).join(""):'<div class="empty">No matching shifts. Try another city or trade.</div>'}
+function book(id){if(!profile){toast("Create your worker profile first.");showPage("account");return}if(bookings.some(b=>b.id===id)){toast("You already booked this sample shift.");return}let j=jobsData.find(x=>x.id===id);bookings.push({id:j.id,title:j.title,city:j.city,date:j.date,hours:j.hours,pay:j.pay,unit:j.unit,status:"Booked"});localStorage.setItem("ptb_bookings",JSON.stringify(bookings));toast("Demo booking added.");}
+function renderBookings(){$("bookinglist").innerHTML=bookings.length?bookings.map((b,i)=>`<div class="booking"><div><b>${b.title}</b><div class="muted">${b.city} • ${b.date} • ${b.hours}</div><div class="muted">$${b.pay}/${b.unit}</div></div><div style="text-align:right"><span class="status">${b.status}</span><br><button class="btn outline small" style="margin-top:8px" onclick="cancelBooking(${i})">Cancel</button></div></div>`).join(""):'<p class="muted">No bookings yet. Browse available shifts to get started.</p>'}
+function cancelBooking(i){if(!confirm("Cancel this demo booking?"))return;bookings.splice(i,1);localStorage.setItem("ptb_bookings",JSON.stringify(bookings));renderBookings();toast("Demo booking cancelled.")}
+function fillProfile(){if(!profile)return;$("pname").value=profile.name||"";$("pphone").value=profile.phone||"";$("pemail").value=profile.email||"";$("pcity").value=profile.city||"";[...$("pskills").options].forEach(o=>o.selected=(profile.skills||[]).includes(o.value))}
+$("joinForm").addEventListener("submit",e=>{e.preventDefault();profile={name:$("jname").value,email:$("jemail").value,phone:$("jphone").value,city:"",skills:[]};localStorage.setItem("ptb_profile",JSON.stringify(profile));toast("Demo profile created on this device.");showPage("profile");});
+$("profileForm").addEventListener("submit",e=>{e.preventDefault();profile={name:$("pname").value,phone:$("pphone").value,email:$("pemail").value,city:$("pcity").value,skills:[...$("pskills").selectedOptions].map(o=>o.value)};localStorage.setItem("ptb_profile",JSON.stringify(profile));toast("Profile saved on this device.");});
+renderJobs();
+</script>
+</body></html>
